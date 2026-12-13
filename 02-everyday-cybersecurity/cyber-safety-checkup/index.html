@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17231f">
+  <meta name="description" content="A free, private, offline-friendly checkup to help you improve everyday digital safety.">
+  <title>Cyber Safety Checkup · SheMesh Public Good</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:light;--ink:#17231f;--muted:#59665f;--paper:#f7f6f0;--card:#fff;--line:#d9ded8;--green:#275b48;--gold:#c59c52;--soft:#eaf1ec}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:var(--ink);color:#fff;padding:1.4rem max(1rem,calc((100vw - 850px)/2)) 1.6rem}
+    header p{color:#d8e1da;margin:.4rem 0 0}header a{color:#f1d9a7}
+    main{max-width:850px;margin:1.4rem auto;padding:0 1rem 3rem}
+    h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.12;margin:0}h2{font-size:1.25rem;margin:0 0 .5rem}
+    .intro,.panel,.question,.result{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;margin:0 0 1rem}
+    .notice{border-left:4px solid var(--gold);padding:.7rem 1rem;background:#fff9ed;border-radius:8px;margin:1rem 0}
+    .muted{color:var(--muted)}.small{font-size:.9rem}.group{margin:1.5rem 0}.question h3{font-size:1rem;margin:0 0 .7rem}
+    fieldset{border:0;padding:0;margin:0}legend{font-weight:650;margin-bottom:.65rem}
+    .choices{display:flex;flex-wrap:wrap;gap:.5rem}
+    .choice{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.5rem .8rem;cursor:pointer;background:#fff}
+    .choice:has(input:checked){border-color:var(--green);background:var(--soft)}
+    input{accent-color:var(--green);width:1.05rem;height:1.05rem}
+    button{border:0;border-radius:999px;background:var(--green);color:white;padding:.8rem 1.15rem;font:inherit;font-weight:650;cursor:pointer}
+    button.secondary{background:#e8ece8;color:var(--ink);border:1px solid var(--line)}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0}
+    .bar{height:10px;background:#e6eae5;border-radius:20px;overflow:hidden;margin:.7rem 0}.bar span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+    .result[hidden]{display:none}.result li{margin:.45rem 0}.tag{font-size:.8rem;background:var(--soft);border-radius:20px;padding:.15rem .5rem}
+    footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
+    @media print{header{background:#fff;color:#000;padding:0}header p{color:#333}main{max-width:none;margin:0;padding:1rem}.actions,.interactive-only{display:none!important}.intro,.panel,.question,.result{break-inside:avoid;box-shadow:none}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Cyber Safety Checkup</h1>
+  <p>Small steps. Stronger everyday digital habits.</p>
+  <p class="small"><a href="../README.md">Free South African cyber safety guides</a></p>
+</header>
+<main>
+  <section class="intro">
+    <h2>A private check-in, not a test</h2>
+    <p>Answer the questions honestly. You will get a short list of practical next steps based on your answers.</p>
+    <div class="notice"><strong>Your privacy:</strong> This checkup runs in your browser. It does not ask for your name, email, phone number or passwords. Your answers are not sent to a server or saved by this tool. Refreshing the page clears them.</div>
+    <p class="small muted">This is an awareness checklist, not a penetration test, security audit, certification or guarantee that your accounts or devices are safe. Choose “Not sure” if you do not know.</p>
+  </section>
+
+  <section class="panel interactive-only" aria-label="Progress">
+    <div><strong id="progressText">0 of 12 answered</strong> <span class="muted small">· You can complete this in a few minutes.</span></div>
+    <div class="bar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div>
+  </section>
+
+  <form id="checkup">
+    <div id="questions"></div>
+    <div class="actions interactive-only">
+      <button type="submit">Show my next steps</button>
+      <button type="reset" class="secondary">Clear answers</button>
+    </div>
+  </form>
+
+  <section id="result" class="result" aria-live="polite" hidden>
+    <h2>Your next steps</h2>
+    <p id="summary"></p>
+    <p class="small muted">This is a count of checklist answers, not a measure of how secure you are.</p>
+    <ol id="recommendations"></ol>
+    <div class="actions">
+      <button type="button" id="print">Print / save as PDF</button>
+      <button type="button" class="secondary" id="edit">Review my answers</button>
+    </div>
+    <p class="small"><strong>Need help now?</strong> If money may be at risk, contact your bank immediately using its official app, card or verified website. For a suspected cyber incident, see the <a href="../05-what-to-do-when-hacked.md">South African response guide</a>.</p>
+  </section>
+
+  <footer class="small muted">
+    <p><strong>SheMesh Public Good · Everyday Cybersecurity</strong></p>
+    <p>Free to use. No account. No tracking. No data collection. Keep your browser and device updated.</p>
+    <p>Version 0.1 · Initial public prototype · 13 December 2026</p>
+  </footer>
+</main>
+<script>
+const sections = [
+ {title:"Accounts and passwords",items:[
+  ["email","Do you use a unique password for your main email account?","Your email can reset access to many other accounts.","Open your email provider's official security settings and change reused passwords. Use a long, unique password."],
+  ["mfa","Is multi-factor authentication (MFA) turned on for your main email account?","A password alone may not be enough.","Turn on MFA. Prefer a passkey or authenticator app where supported. Never approve a sign-in you did not start."],
+  ["recovery","Have you checked the recovery phone number, email and signed-in devices on your important accounts recently?","Old recovery details or unknown sessions can give someone a way back in.","Review recovery details and active sessions. Remove anything you do not recognise."]
+ ]},
+ {title:"Phone and messaging",items:[
+  ["lock","Does your phone have a secure screen lock and automatic updates enabled?","An unlocked or outdated phone can expose accounts and personal information.","Set a strong PIN or password, enable automatic updates and install apps only from official stores."],
+  ["whatsapp","Have you enabled WhatsApp two-step verification and checked Linked devices?","A verification code or unknown linked device can put your account at risk.","In WhatsApp settings, enable two-step verification and log out devices you do not recognise."],
+  ["sim","Would you know what to do if your phone suddenly lost mobile service unexpectedly?","Unexpected loss of service can sometimes indicate a SIM or number takeover.","Contact your mobile network using its official channel and ask it to check for an unauthorised SIM change."]
+ ]},
+ {title:"Messages, links and payments",items:[
+  ["links","Do you avoid signing in through unexpected SMS, email or WhatsApp links?","Fake links can imitate banks, delivery services and government services.","Open the official app yourself or type the known website address. Do not use the link in the message."],
+  ["verify","Do you independently verify unusual requests for money, codes or personal information?","A familiar name or profile photo does not prove who sent a message.","Call the person or organisation using a number you already trust. Never share an OTP or password."],
+  ["bank","Do you know how to contact your bank quickly through a verified channel?","Fast reporting may help your bank secure access and investigate suspicious payments.","Save the bank's official app or verified fraud contact details. Do not rely on a number in a suspicious message."]
+ ]},
+ {title:"Backups and recovery",items:[
+  ["backup","Do you keep a recent backup of important photos, documents and contacts?","A lost, stolen or damaged device should not mean losing everything.","Enable a trusted backup and periodically check that important files can be restored."],
+  ["updates","Do you install software and app updates from official sources?","Updates often fix known security weaknesses.","Turn on automatic updates where practical. Avoid unofficial app downloads and cracked software."],
+  ["response","Would you know the first steps if an account or device were compromised?","A calm response can reduce further damage.","Keep the response guide accessible: contact your bank if money is at risk, secure email from a safe device, preserve evidence and report appropriately."]
+ ]}
+];
+const questionsEl=document.getElementById("questions");
+const form=document.getElementById("checkup");
+const result=document.getElementById("result");
+const all=sections.flatMap(s=>s.items);
+sections.forEach((section,index)=>{
+ const group=document.createElement("section");group.className="group";
+ const heading=document.createElement("h2");heading.textContent=section.title;group.appendChild(heading);
+ section.items.forEach(([id,q,why,action])=>{
+  const card=document.createElement("article");card.className="question";
+  const fs=document.createElement("fieldset");const legend=document.createElement("legend");legend.textContent=q;fs.appendChild(legend);
+  const desc=document.createElement("p");desc.className="small muted";desc.textContent=why;fs.appendChild(desc);
+  const choices=document.createElement("div");choices.className="choices";
+  [["yes","Yes"],["no","No"],["unsure","Not sure"]].forEach(([value,label])=>{
+   const lab=document.createElement("label");lab.className="choice";
+   const input=document.createElement("input");input.type="radio";input.name=id;input.value=value;input.addEventListener("change",updateProgress);
+   const span=document.createElement("span");span.textContent=label;lab.append(input,span);choices.appendChild(lab);
+  });
+  fs.appendChild(choices);card.appendChild(fs);group.appendChild(card);
+ });
+ questionsEl.appendChild(group);
+});
+function updateProgress(){
+ const count=all.filter(([id])=>form.querySelector('input[name="'+id+'"]:checked')).length;
+ document.getElementById("progressText").textContent=count+" of "+all.length+" answered";
+ document.getElementById("progressFill").style.width=(count/all.length*100)+"%";
+ const bar=document.getElementById("progressBar");bar.setAttribute("aria-valuemax",all.length);bar.setAttribute("aria-valuenow",count);
+}
+form.addEventListener("submit",event=>{
+ event.preventDefault();
+ const unanswered=all.filter(([id])=>!form.querySelector('input[name="'+id+'"]:checked'));
+ if(unanswered.length){alert("Please answer all "+all.length+" questions, choosing Not sure if you are unsure.");const first=form.querySelector('input[name="'+unanswered[0][0]+'"]');first.focus();return;}
+ const answers=all.map(([id,q,why,action])=>({id,q,action,value:form.querySelector('input[name="'+id+'"]:checked').value}));
+ const needs=answers.filter(a=>a.value!=="yes");
+ const yes=answers.length-needs.length;
+ document.getElementById("summary").textContent=yes+" of "+answers.length+" protective steps are currently in place according to your answers. Focus on the actions below; start with the ones marked No or Not sure.";
+ const list=document.getElementById("recommendations");list.replaceChildren();
+ if(!needs.length){const li=document.createElement("li");li.textContent="You answered Yes to every item. Keep reviewing your settings, updating devices and staying alert to new scams. This checklist cannot verify your settings or guarantee safety.";list.appendChild(li);}
+ needs.forEach(a=>{const li=document.createElement("li");const strong=document.createElement("strong");strong.textContent=a.q+" ";const status=document.createElement("span");status.className="tag";status.textContent=a.value==="no"?"Needs attention":"Check this";const p=document.createElement("p");p.textContent=a.action;li.append(strong,status,p);list.appendChild(li);});
+ result.hidden=false;result.scrollIntoView({behavior:"smooth",block:"start"});
+});
+form.addEventListener("reset",()=>{setTimeout(()=>{updateProgress();result.hidden=true;},0);});
+document.getElementById("print").addEventListener("click",()=>window.print());
+document.getElementById("edit").addEventListener("click",()=>{result.hidden=true;form.scrollIntoView({behavior:"smooth"});});
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body>
+</html>
