@@ -1,0 +1,14 @@
+{
+  "name": "Cyber Safety Checkup · SheMesh Public Good",
+  "short_name": "Cyber Checkup",
+  "description": "A free, private, offline-friendly everyday digital safety checklist.",
+  "lang": "en-ZA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f0",
+  "theme_color": "#17231f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
