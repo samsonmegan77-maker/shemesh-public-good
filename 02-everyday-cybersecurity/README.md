@@ -10,6 +10,10 @@ Simple, usable guidance and tools that help people and small organisations close
 4. [Recognise the Trap](04-recognise-the-trap.md) — spot common phishing, job, investment and impersonation scams.
 5. [What To Do When Hacked](05-what-to-do-when-hacked.md) — a practical first-response checklist and South African reporting routes.
 
+## Interactive tool
+
+- [Cyber Safety Checkup](cyber-safety-checkup/) — a private, offline-friendly self-assessment with practical next steps. Answers stay in the browser and are cleared when the page is refreshed or closed. This is a self-reported checklist, not a technical scan or security certification.
+
 ## Purpose
 
 Address the practical side of the current threat environment: capable attackers, widespread basic gaps, and a growing digital economy. Focus on actions that ordinary users and small teams can actually take.
