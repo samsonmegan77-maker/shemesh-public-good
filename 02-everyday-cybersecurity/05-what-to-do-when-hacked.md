@@ -44,12 +44,12 @@ Contact your bank immediately through its official channel. Ask it to secure acc
 ### Cyber incident
 South Africa's Cybersecurity Hub is the National CSIRT. Its incident-report page lists **cshubcsirt@cybersecurityhub.gov.za** for reporting. The Hub's support may depend on its constituency and arrangements; reporting does not guarantee individual recovery or investigation.
 
-- [Cybersecurity Hub — Report an Incident](https://www.cybersecurityhub.gov.za/report-incident)
+- [Cybersecurity Hub — Report an Incident](https://www.cybersecurityhub.gov.za/report-an-incident)
 
 ### Personal information compromised
 If an organisation is responsible for a personal-information security compromise, POPIA section 22 places notification duties on the responsible party. The Information Regulator says responsible parties should report security compromises through its eServices portal and notify affected data subjects as required. The responsible party should not wait for a completed investigation if it has reasonable grounds to believe a compromise occurred.
 
-If you are an individual who believes your own personal information rights were violated, the Regulator provides a POPIA complaints process (Form 5).
+If you are an individual who believes your own personal information rights were violated, the Regulator provides a POPIA complaints process (Form 5). Submit complaints through its [eServices portal](https://inforegulator.org.za/complaints/); you need to register a profile first.
 
 - [Information Regulator — Security Compromises](https://eservices.inforegulator.org.za/compromises/default.aspx)
 - [Information Regulator — Contact and complaints](https://inforegulator.org.za/contact-us/)
