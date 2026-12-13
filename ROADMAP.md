@@ -5,7 +5,7 @@ High-level direction for the four pillars. Dates and priorities will be refined 
 ## Near term (first contributions)
 
 - [ ] Flesh out starter READMEs in each pillar with concrete first resources
-- [ ] Add at least one practical, self-contained item per pillar (guide, checklist, script, or template)
+- [ ] Add at least one practical, self-contained item per pillar (guide, checklist, script, or template) — cybersecurity now has five guides and an initial checkup prototype; the other three pillars still need their first practical items.
 - [ ] Establish a simple issue template and contribution flow
 - [ ] Confirm public licence once rights review is complete
 
@@ -18,6 +18,9 @@ High-level direction for the four pillars. Dates and priorities will be refined 
 - Open teaching outlines that can be reused by schools, community groups, or individuals
 
 ### 02 · Everyday Cybersecurity
+- [x] Publish five public-facing safety guides and an initial browser-based Cyber Safety Checkup prototype
+- [ ] Test the checkup on low-end Android devices, review accessibility, and validate offline behaviour
+- [ ] Add further languages after community review
 - Practical checklists for individuals and small organisations
 - Guidance on common attack patterns seen in South Africa
 - Simple hardening steps (MFA, updates, backups, phishing recognition)
