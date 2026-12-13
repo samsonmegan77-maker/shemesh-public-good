@@ -6,6 +6,9 @@ A small, free, mobile-friendly self-assessment for everyday digital safety.
 
 Open `index.html` in a browser, or serve this folder from a static HTTPS host. On a supported browser, the service worker caches the app shell after the first successful online visit so it can be reopened offline.
 
+**Live site (once deployment succeeds):**  
+https://samsonmegan77-maker.github.io/shemesh-public-good/
+
 ## What it does
 
 - Asks 12 plain-language questions across accounts, phones, messaging, scams, payments and recovery.
