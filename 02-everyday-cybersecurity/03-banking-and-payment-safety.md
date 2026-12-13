@@ -48,7 +48,7 @@ This guide is general safety information, not banking, legal or financial advice
 ## South African support
 
 - [SABRIC: reporting and safety guidance](https://www.sabric.co.za/report/)
-- [Your bank's official website](https://www.resbank.co.za/en/home) — use this only as a starting point to identify regulated institutions; contact your own bank directly through its verified channel.
+- Your bank: use the number on your bank card.
 - [South African Cybersecurity Hub](https://www.cybersecurityhub.gov.za/)
 
 *Last reviewed: 13 December 2026. Bank contact numbers and fraud processes change. Always verify the current number in your bank's official app, on the back of your card or on its official website.*
